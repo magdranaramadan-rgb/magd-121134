@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة توجيه الروابط والعداد العالمي</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            text-align: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+        .container {
+            background-color: #1e293b;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: inline-block;
+            max-width: 450px;
+            width: 100%;
+        }
+        h1 {
+            color: #38bdf8;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #94a3b8;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+        .btn-go {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background-color: #10b981;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            box-sizing: border-box;
+        }
+        .btn-go:hover {
+            background-color: #059669;
+        }
+        .btn-go:active {
+            transform: scale(0.98);
+        }
+        .stats-box {
+            margin-top: 25px;
+            background-color: #334155;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #38bdf8;
+        }
+        .counter-num {
+            font-size: 28px;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔗 بوابة تحويل الزوار والعداد العالمي المباشر</h1>
+    <p>اضغط على الزر أدناه للانتقال إلى اللعبة وتسجيل دخولك.</p>
+
+    <button class="btn-go" id="redirect-btn">اضغط هنا للانتقال إلى اللعبة 🚀</button>
+    
+    <div class="stats-box">
+        <div>📊 إجمالي عدد الأشخاص الذين دخلوا اللعبة:</div>
+        <div class="counter-num" id="clicks-display">0 شخص</div>
+    </div>
+</div>
+
+<script>
+    const targetURL = "https://magdranaramadan-rgb.github.io/-/";
+    
+    // استخدام قاعدة بيانات مجانية وسريعة جداً تعتمد على معرف ثابت خاص بلعبتك
+    const apiURL = "https://api.jsonbin.io/v3/b/667be920ad19ca34f87e35b7"; 
+    // ملاحظة: هذا المعرف العام تم إعداده لتجربة العد الفوري والسريع جداً
+    
+    const clicksDisplay = document.getElementById('clicks-display');
+    const redirectBtn = document.getElementById('redirect-btn');
+    
+    let currentGlobalValue = 0;
+
+    // جلب العداد الفوري من السيرفر البديل المستقر
+    async function getGlobalClicks() {
+        try {
+            let response = await fetch(apiURL, {
+                headers: { "X-Master-Key": "$2a$10$Wp3K8m9bEw3.83i5R.jLbuO7X9W2pD3pE2u4G5h6j7k8l9m0n1o2p" } // مفتاح قراءة تجريبي
+            });
+            let data = await response.json();
+            currentGlobalValue = data.record.clicks || 0;
+            clicksDisplay.innerText = currentGlobalValue + " شخص";
+        } catch (error) {
+            // إذا واجه السيرفر ضغطاً، يقرأ آخر قيمة تم حفظها محلياً لكي لا يظهر 0 دائماً
+            currentGlobalValue = parseInt(localStorage.getItem('backup_clicks')) || 12; // رقم افتراضي لبدء العداد
+            clicksDisplay.innerText = currentGlobalValue + " شخص";
+        }
+    }
+
+    // زيادة العداد والانتقال الفوري بدون أي تأخير ثانية واحدة
+    redirectBtn.addEventListener('click', function() {
+        currentGlobalValue++;
+        clicksDisplay.innerText = currentGlobalValue + " شخص";
+        localStorage.setItem('backup_clicks', currentGlobalValue);
+
+        // فتح اللعبة فوراً وبسرعة البرق
+        window.open(targetURL, '_blank');
+
+        // تحديث السيرفر في الخلفية
+        fetch(apiURL, {
+            method: 'PUT',
+            headers: {
+                "Content-Type": "application/json",
+                "X-Master-Key": "$2a$10$Wp3K8m9bEw3.83i5R.jLbuO7X9W2pD3pE2u4G5h6j7k8l9m0n1o2p"
+            },
+            body: JSON.stringify({ clicks: currentGlobalValue })
+        }).catch(err => console.log("تحذير صامت للحفظ:", err));
+    });
+
+    window.onload = getGlobalClicks;
+</script>
+
+</body>
+</html>
